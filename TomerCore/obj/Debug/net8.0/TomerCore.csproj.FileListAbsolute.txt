@@ -1,0 +1,12 @@
+/home/tomer/Desktop/cs2plugins/TomerCore/bin/Debug/net8.0/TomerCore.deps.json
+/home/tomer/Desktop/cs2plugins/TomerCore/bin/Debug/net8.0/TomerCore.dll
+/home/tomer/Desktop/cs2plugins/TomerCore/bin/Debug/net8.0/TomerCore.pdb
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/TomerCore.csproj.AssemblyReference.cache
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/TomerCore.GeneratedMSBuildEditorConfig.editorconfig
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/TomerCore.AssemblyInfoInputs.cache
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/TomerCore.AssemblyInfo.cs
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/TomerCore.csproj.CoreCompileInputs.cache
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/TomerCore.dll
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/refint/TomerCore.dll
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/TomerCore.pdb
+/home/tomer/Desktop/cs2plugins/TomerCore/obj/Debug/net8.0/ref/TomerCore.dll
