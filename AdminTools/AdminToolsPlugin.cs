@@ -122,7 +122,12 @@ public class AdminToolsPlugin : BasePlugin
   public override void Load(bool hotReload)
   {
     Console.ForegroundColor = ConsoleColor.Green;
-    Console.WriteLine($"{Consts.PREFIX} AdminToolsPlugin loaded.");
+    Console.WriteLine(Consts.PrefixedMessage("AdminToolsPlugin loaded."));
     Console.ResetColor();
   }
+
+  public override void Unload(bool hotReload)
+    {
+        Console.WriteLine(Consts.PrefixedMessage("AdminToolsPlugin unloaded."));
+    }
 }
