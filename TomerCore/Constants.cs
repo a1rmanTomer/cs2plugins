@@ -6,5 +6,10 @@ public static class Consts
 
     public const string ADMIN_FLAG = "@css/generic";
     public const string CHAT_FLAG = "@css/chat";
+
+    public static string PrefixedMessage(string message)
+    {
+        return $"{PREFIX}{message}";
+    }
 }
 

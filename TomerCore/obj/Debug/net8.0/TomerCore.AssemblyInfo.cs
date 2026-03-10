@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TomerCore")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0630ed07aabd0bc949eec068af07767b93cf60c0")]
 [assembly: System.Reflection.AssemblyProductAttribute("TomerCore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TomerCore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

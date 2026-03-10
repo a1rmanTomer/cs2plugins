@@ -6,6 +6,7 @@ using CounterStrikeSharp.API.Modules.Commands;
 using System.Linq;
 using TomerCore;
 
+
 public class AdminToolsPlugin : BasePlugin
 {
   public override string ModuleName => "AdminTools";
@@ -31,12 +32,11 @@ public class AdminToolsPlugin : BasePlugin
   public void MutePlayer(CCSPlayerController? caller, CommandInfo info)
   {
     string targetName = info.GetArg(1);
-    var target = Utilities.GetPlayers().FirstOrDefault(p =>
-        p.PlayerName.Contains(targetName, StringComparison.OrdinalIgnoreCase));
+    var target = Funcs.FindTarget(targetName);
 
     if (target == null || !target.IsValid)
     {
-      info.ReplyToCommand($"{Consts.PREFIX} Player '{targetName}' not found.");
+      info.ReplyToCommand(Consts.PrefixedMessage($"Player '{targetName}' not found."));
       return;
     }
 
@@ -44,8 +44,8 @@ public class AdminToolsPlugin : BasePlugin
 
     target.VoiceFlags = VoiceFlags.Muted;
 
-    info.ReplyToCommand($"{Consts.PREFIX} Player {target.PlayerName} has been muted.");
-    target.PrintToCenterAlert($"{Consts.PREFIX} You have been muted by an admin.");
+    info.ReplyToCommand(Consts.PrefixedMessage($"Player {target.PlayerName} has been muted."));
+    target.PrintToCenterAlert(Consts.PrefixedMessage("You have been muted by an admin."));
   }
 
   [ConsoleCommand("css_unmute", "Unmutes a player by name")]
@@ -54,21 +54,20 @@ public class AdminToolsPlugin : BasePlugin
   public void UnmutePlayer(CCSPlayerController? caller, CommandInfo info)
   {
     string targetName = info.GetArg(1);
-    var target = Utilities.GetPlayers().FirstOrDefault(p =>
-        p.PlayerName.Contains(targetName, StringComparison.OrdinalIgnoreCase));
+    var target = Funcs.FindTarget(targetName);
 
     if (target == null || !target.IsValid)
     {
-      info.ReplyToCommand($"{Consts.PREFIX} Player '{targetName}' not found.");
+      info.ReplyToCommand(Consts.PrefixedMessage($"Player '{targetName}' not found."));
       return;
     }
 
-    bool wasInList = _mutedPlayers.Remove(target.SteamID);
+    _mutedPlayers.Remove(target.SteamID);
 
     target.VoiceFlags = VoiceFlags.Normal;
 
-    info.ReplyToCommand($"{Consts.PREFIX} Player {target.PlayerName} has been unmuted.");
-    target.PrintToCenterAlert($"{Consts.PREFIX} You have been unmuted by an admin.");
+    info.ReplyToCommand(Consts.PrefixedMessage($"Player {target.PlayerName} has been unmuted."));
+    target.PrintToCenterAlert(Consts.PrefixedMessage("You have been unmuted by an admin."));
   }
 
 
@@ -86,7 +85,7 @@ public class AdminToolsPlugin : BasePlugin
         player.VoiceFlags = VoiceFlags.Muted;
       }
     }
-    Server.PrintToChatAll($"{Consts.PREFIX} All players have been muted by an admin.");
+    Server.PrintToChatAll(Consts.PrefixedMessage("All players have been muted by an admin."));
   }
 
   [ConsoleCommand("css_unmuteall", "Unmutes all players")]
@@ -103,13 +102,27 @@ public class AdminToolsPlugin : BasePlugin
         player.VoiceFlags = VoiceFlags.Normal;
       }
     }
-    Server.PrintToChatAll($"{Consts.PREFIX} All players have been unmuted by an admin.");
+    Server.PrintToChatAll(Consts.PrefixedMessage("All players have been unmuted by an admin."));
   }
+
+  [RequiresPermissions("@css/chat", "@css/generic")]
+    [ConsoleCommand("css_bc", "Broadcast a message to the center of everyone's screen")]
+    [CommandHelper(minArgs: 1, usage: "<message>")]
+    public void OnBroadcastCommand(CCSPlayerController? admin, CommandInfo info)
+    {
+        string message = info.ArgString.Trim();
+
+        if (string.IsNullOrEmpty(message)) return;
+
+        Funcs.BroadcastAll(message);
+
+        admin?.PrintToChat(Consts.PrefixedMessage("Broadcast sent successfully!"));
+    }
 
   public override void Load(bool hotReload)
   {
     Console.ForegroundColor = ConsoleColor.Green;
-    Console.WriteLine("AdminToolsPlugin loaded.");
+    Console.WriteLine($"{Consts.PREFIX} AdminToolsPlugin loaded.");
     Console.ResetColor();
   }
 }
